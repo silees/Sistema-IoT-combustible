@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\LecturaController;
+use App\Http\Controllers\Api\ChatPublicoController;
 
 // 1. Recepción de datos desde el ESP32
 Route::post('/lecturas', [LecturaController::class, 'recibirLectura']);
@@ -19,3 +20,6 @@ Route::post('/estacion/{id}/umbrales', [LecturaController::class, 'actualizarUmb
 // Rutas de exportación de reportes
 Route::get('/estacion/{id}/exportar/csv', [LecturaController::class, 'exportarLecturasCsv']);
 Route::get('/estacion/{id}/reporte/resumen', [LecturaController::class, 'obtenerReporteResumen']);
+
+
+Route::post('/chat-publico', [ChatPublicoController::class, 'responder']);
